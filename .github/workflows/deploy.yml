@@ -42,7 +42,8 @@ jobs:
             site/ "$DEPLOY_TARGET:/"
 
       - name: Controle
-        run: curl -fsS -o /dev/null -w "creatievemaan.nl: %{http_code}\n" https://creatievemaan.nl/
+        run: |
+          curl -fsS -o /dev/null -w "creatievemaan.nl %{http_code}\n" https://creatievemaan.nl/
 
       - name: Opruimen
         if: always()
