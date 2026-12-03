@@ -1,0 +1,49 @@
+name: Deploy creatievemaan.nl
+
+# Zet de inhoud van site/ met rsync op ai-bootstrap (Hetzner) in /srv/sites/creatievemaan.nl.
+# Geen build nodig. De deploykey mag op de server alleen daarheen rsync'en
+# (forced command /usr/local/bin/creatievemaan-site-deploy).
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH-key en vastgepinde hostkey
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          test -s ~/.ssh/known_hosts
+
+      - name: Rsync site/ naar de server
+        env:
+          DEPLOY_TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -rlptz --delete --chmod=D755,F644 --exclude README.md \
+            -e "ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            site/ "$DEPLOY_TARGET:/"
+
+      - name: Controle
+        run: curl -fsS -o /dev/null -w "creatievemaan.nl: %{http_code}\n" https://creatievemaan.nl/
+
+      - name: Opruimen
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

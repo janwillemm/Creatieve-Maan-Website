@@ -1,7 +1,7 @@
 # creatievemaan.nl: de live site
 
 Deze map is de complete website: een statische one-pager. Geen Jekyll, geen build.
-Upload de inhoud van deze map naar de webroot van de hosting, of serveer hem met een willekeurige webserver.
+Bij elke push naar `main` die `site/` raakt, zet GitHub Actions (`.github/workflows/deploy.yml`) deze map met rsync op ai-bootstrap (Hetzner) in `/srv/sites/creatievemaan.nl`. Caddy serveert hem daar. Handmatig starten kan via *Run workflow*.
 
 | Bestand | Wat |
 |---|---|
