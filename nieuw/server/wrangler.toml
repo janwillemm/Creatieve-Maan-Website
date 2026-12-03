@@ -1,0 +1,10 @@
+# Cloudflare Worker voor het contactformulier. Zie README.md.
+# De API-sleutel staat hier NIET in: zet die met `npx wrangler secret put RESEND_API_KEY`.
+name = "creatievemaan-formulier"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://creatievemaan.nl,https://www.creatievemaan.nl"
+MAIL_FROM = "Website De Creatieve M(a)an <formulier@creatievemaan.nl>"
+MAIL_TO = "jan-willem@creatievemaan.nl"
