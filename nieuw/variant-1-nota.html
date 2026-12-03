@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Creatieve M(a)an | Het spel opent het gesprek dat eerst niet lukte</title>
+<meta name="description" content="Jan-Willem Manenschijn maakt van een complex maatschappelijk vraagstuk een spel dat mensen samen aan tafel spelen. Binnen twee maanden speelbaar, en je eigen mensen begeleiden het.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M8 40C22 30 40 46 56 34' fill='none' stroke='%23FF6F61' stroke-width='9' stroke-linecap='round'/%3E%3Ctext x='32' y='34' text-anchor='middle' font-family='Arial' font-weight='900' font-size='30' fill='%232E3A59'%3EM%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Open+Sans:wght@400;600;700&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2E3A59; --desk:#2E3A59; --coral:#FF6F61; --marker:#E5493B; --mint:#B2F5EA;
+  --text:#3A3F4B; --dry:#6b6f78; --lijn:#b9bcc4;
+  --kop:"Montserrat","Segoe UI",Arial,sans-serif;
+  --lees:"Open Sans","Segoe UI",Arial,sans-serif;
+  --hand:"Covered By Your Grace","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --ambt:"Teneinde het bewustzijn omtrent de problematiek binnen de doelgroep te vergroten, wordt voorgesteld de bestaande communicatiemiddelen te continueren en waar mogelijk te intensiveren. Hiertoe wordt in het derde kwartaal een plenaire presentatie verzorgd, aangevuld met een informatiefolder en een terugkoppeling via het lijnmanagement. Uit de evaluatie van eerdere trajecten blijkt dat de boodschap door een meerderheid van de respondenten als bekend wordt aangemerkt. Een gedragsverandering is vooralsnog niet waargenomen. Geadviseerd wordt de frequentie van de nieuwsbrief te verhogen en het onderwerp te agenderen voor het eerstvolgende afdelingsoverleg. De stuurgroep neemt kennis van bovenstaande en besluit tot het instellen van een werkgroep.";
+  --h1s:clamp(29px,9.4vw,40px);
+  --rompmin:calc(44px + 5.3 * var(--h1s) + 42px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px;overflow-x:clip}
+body{margin:0;background:var(--desk);color:var(--text);font:400 17px/1.6 var(--lees);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vel :focus-visible,.note :focus-visible,.kaartje :focus-visible{outline-color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:12px 16px;z-index:50}
+.skip:focus{left:8px;top:8px}
+h1,h2,h3{font-family:var(--kop);color:var(--ink);margin:0}
+h2{font-weight:300;font-size:clamp(29px,8.2vw,58px);line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+h3{font-weight:800;font-size:clamp(25px,6.6vw,40px);line-height:1.08;letter-spacing:-.012em}
+p{margin:0 0 1em}
+b,strong{font-weight:700;color:var(--ink)}
+
+/* het bureau */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--desk)}
+.logo{font:500 13px/1 var(--kop);color:#fff;text-decoration:none;padding:16px 0;white-space:nowrap}
+.logo span{color:var(--coral);font-weight:800}
+.label{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 11px;color:var(--ink);font:800 19px/1.1 var(--kop);text-decoration:none;border:0;background:none;cursor:pointer;transform:rotate(-1.2deg);transition:transform .15s}
+.label::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--coral);clip-path:polygon(0 4%,99% 0,100% 97%,1% 100%)}
+.label:hover,.label:focus-visible{transform:rotate(.7deg) scale(1.03)}
+.label .l{display:none}
+main{display:block;padding:0 10px;max-width:1280px;margin:0 auto}
+
+/* papier: elk vel heeft een eigen snijrand, schaduw en draaiing */
+.vel{position:relative;isolation:isolate;padding:22px 20px 30px;--cut:polygon(0 6px,100% 0,100% calc(100% - 4px),0 100%);--papier:#fff;--sy:9px;--sb:9px;--sa:.5;transform:rotate(var(--r,0deg))}
+.vel::before,.vel::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--cut)}
+.vel::before{background:var(--papier);backface-visibility:hidden;outline:1px solid transparent}
+.vel::after{z-index:-2;background:rgba(9,13,30,var(--sa));transform:translateY(var(--sy)) scale(.985);filter:blur(var(--sb))}
+.vel.so{--cut:polygon(0 5px,100% 0,100.0% calc(100% - 2px),96.3% calc(100% - 2px),91.1% calc(100% - 1px),87.4% calc(100% - 1px),84.6% calc(100% - 6px),80.0% calc(100% - 2px),76.1% calc(100% - 4px),73.1% calc(100% - 5px),68.0% calc(100% - 0px),64.0% calc(100% - 0px),62.8% calc(100% - 2px),56.7% calc(100% - 4px),52.8% calc(100% - 6px),49.2% calc(100% - 3px),47.5% calc(100% - 2px),42.7% calc(100% - 5px),39.6% calc(100% - 2px),35.7% calc(100% - 2px),32.2% calc(100% - 1px),27.3% calc(100% - 2px),23.4% calc(100% - 7px),19.7% calc(100% - 0px),14.1% calc(100% - 2px),11.2% calc(100% - 1px),7.1% calc(100% - 5px),3.1% calc(100% - 2px),0.0% calc(100% - 1px))}
+.vel.sb{--cut:polygon(0.0% 1px,3.1% 3px,8.5% 1px,10.8% 1px,14.6% 0px,18.2% 7px,23.2% 2px,25.6% 2px,32.0% 7px,35.1% 6px,38.7% 2px,42.6% 0px,46.1% 7px,50.6% 0px,52.3% 1px,57.6% 5px,61.0% 1px,64.0% 6px,68.8% 0px,74.4% 2px,77.9% 7px,80.3% 1px,85.9% 4px,89.9% 0px,93.5% 2px,94.6% 4px,100.0% 4px,100% calc(100% - 4px),0 100%)}
+.vel.sob{--cut:polygon(0.0% 1px,5.0% 1px,7.5% 2px,10.5% 6px,15.3% 2px,20.2% 1px,22.9% 2px,25.6% 0px,31.1% 4px,36.1% 2px,38.9% 2px,40.8% 6px,44.8% 0px,49.0% 3px,54.2% 1px,57.1% 2px,62.6% 6px,64.5% 5px,69.2% 1px,72.9% 5px,76.6% 6px,82.4% 1px,85.3% 7px,89.3% 6px,91.6% 1px,96.4% 1px,100.0% 4px,100.0% calc(100% - 3px),94.7% calc(100% - 2px),92.8% calc(100% - 1px),90.0% calc(100% - 2px),83.7% calc(100% - 4px),80.1% calc(100% - 0px),76.2% calc(100% - 2px),74.6% calc(100% - 0px),68.0% calc(100% - 4px),65.1% calc(100% - 4px),63.1% calc(100% - 2px),57.5% calc(100% - 3px),54.4% calc(100% - 3px),51.0% calc(100% - 2px),44.6% calc(100% - 1px),41.1% calc(100% - 1px),39.3% calc(100% - 1px),34.1% calc(100% - 4px),30.2% calc(100% - 5px),27.3% calc(100% - 5px),22.8% calc(100% - 2px),19.1% calc(100% - 4px),14.5% calc(100% - 0px),12.6% calc(100% - 0px),6.3% calc(100% - 0px),5.0% calc(100% - 4px),0.0% calc(100% - 1px))}
+.vel.k2{--cut:polygon(0 0,100% 9px,100% 100%,0 calc(100% - 8px))}
+.vel.ruit::before{background-color:#fff;background-image:linear-gradient(#d3e6f4 1px,transparent 1px),linear-gradient(90deg,#d3e6f4 1px,transparent 1px);background-size:22px 22px}
+.pagina{margin-top:46px}
+
+/* wat van de nota over is: briefhoofd en doorgestreepte ambtelijke taal */
+.droogkop{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:center;font:400 10.5px/1.35 var(--lees);color:var(--dry);border-bottom:1px solid var(--lijn);padding-bottom:8px;margin-bottom:16px}
+.wapen{width:22px;height:25px;border:1.5px solid #9a9da6;border-radius:0 0 11px 11px;background:repeating-linear-gradient(90deg,#c9ccd3 0 2px,transparent 2px 5px)}
+.dood{position:relative;font:400 11.5px/1.5 var(--lees);color:var(--dry);text-align:justify;hyphens:auto;margin:0 0 12px;text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.js .dood{text-decoration:none}
+.streep{position:absolute;height:10px;overflow:visible;pointer-events:none}
+.streep path{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round}
+
+/* stift en pen */
+.pen{font:400 24px/1.15 var(--hand);color:var(--ink)}
+.stift{font:400 30px/1.1 var(--hand);color:var(--marker)}
+[data-wiebel] i{display:inline-block;font-style:normal}
+[data-wiebel] .w{white-space:nowrap;display:inline-block}
+svg.s{position:absolute;overflow:visible;pointer-events:none}
+svg.s path{fill:none;stroke:var(--coral);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg.s.dun path{stroke-width:3}
+.u{position:relative;white-space:nowrap}
+.u svg{left:-2%;width:104%;bottom:-.2em;height:.36em}
+.o{position:relative;white-space:nowrap}
+.o svg{left:-8%;width:116%;top:-28%;height:156%}
+.rij .o{padding:0 .45em 0 .2em}
+mark{background:linear-gradient(var(--mint),var(--mint)) no-repeat 0 62%/100% 58%;color:var(--ink);font-weight:500;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.groot{font:300 clamp(21px,5.6vw,30px)/1.32 var(--kop);color:var(--ink);letter-spacing:-.01em}
+
+/* de schaar */
+.knip{position:relative;height:0;border-top:2px dashed #9a9da6}
+.schaar{position:absolute;left:0;top:-13px;width:26px;height:24px;background:#fff}
+.schaar path,.schaar circle{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+
+/* uit de nota geknipt: tegels, fiches, kaarten dragen nog ambtelijke tekst */
+.snipper{position:relative;isolation:isolate;overflow:hidden;background:#fff}
+.snipper::before{content:var(--ambt);position:absolute;inset:-6px -30px;z-index:-1;font:400 7px/1.45 var(--lees);color:#dcdee4;text-align:justify;transform:rotate(var(--tr,0deg))}
+.los{transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}
+
+/* ---------- pagina 1: de nota ---------- */
+.hero{position:relative;padding:8px 0 0}
+.nota{padding:16px 16px 0;--cut:polygon(0 0,100% 0,100% 100%,0 100%);--r:-.5deg}
+.nota .droogkop{grid-template-columns:30px 1fr auto;align-items:start;font-size:9.5px;margin-bottom:10px}
+.nota .wapen{width:30px;height:34px;border-radius:0 0 15px 15px}
+.nota-romp{position:relative;min-height:var(--rompmin)}
+.droog{max-height:var(--rompmin);overflow:hidden}
+.droog .dood{font-size:10px;margin-bottom:8px}
+.droog .par{font:700 10.5px/1.5 var(--lees);color:#555a63;margin:0 0 8px}
+.fig{position:relative;margin:4px 0 10px;padding:8px 0 0;border-top:1px solid #d0d3d9}
+.staven{display:flex;align-items:flex-end;gap:7px;height:70px;border-left:1px solid #9a9da6;border-bottom:1px solid #9a9da6;padding:0 8px;width:62%}
+.staven i{flex:1;background:#c4c7cf}
+.fig figcaption{font:italic 400 10px/1.4 var(--lees);color:var(--dry);margin-top:4px}
+.fig svg.s{left:-2px;top:2px;width:66%;height:76px}
+.breed{display:none}
+h1{position:absolute;left:-12px;top:44px;z-index:2;margin:0;font:800 var(--h1s)/1.02 var(--kop);letter-spacing:-.015em;pointer-events:none}
+.strook{display:block;width:max-content;background:var(--coral);color:var(--ink);padding:.13em .32em .17em;margin-bottom:-3px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 96%)}
+.strook:nth-child(1){transform:rotate(-2.6deg)}
+.strook:nth-child(2){transform:rotate(1.4deg) translateX(18px)}
+.strook:nth-child(3){transform:rotate(-1.1deg) translateX(4px)}
+.strook:nth-child(4){transform:rotate(2.2deg) translateX(30px)}
+.k1{position:absolute;right:6px;bottom:2px;margin:0;z-index:2;transform:rotate(-5deg);font-size:31px;pointer-events:none;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 7px #fff}
+.afknip{position:relative;margin:10px -16px 0;padding:12px 16px 10px 46px;min-height:52px}
+.afknip .knip{position:absolute;left:0;right:0;top:0}
+.hint{margin:0;font-size:24px;line-height:1.05}
+.hint .na{display:none;color:var(--marker)}
+html:not(.js) .hint{visibility:hidden}
+.gekrast .hint .voor{display:none}.gekrast .hint .na{display:inline}
+.hint svg{width:34px;height:16px;vertical-align:middle;margin-right:4px;overflow:visible}
+.hint svg path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kras{position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:pan-y;cursor:crosshair}
+.note{position:relative;z-index:5;margin:12px 4px 0 26px;padding:20px 18px 20px;background:var(--mint);color:var(--ink);transform:rotate(1.6deg);box-shadow:0 16px 18px -12px rgba(9,13,30,.6)}
+.note p{font-size:16.5px;line-height:1.5;margin:0 0 14px}
+.note .ikben{min-height:78px;padding-right:86px}
+.gezicht{position:absolute;right:-6px;top:-18px;width:84px;height:98px;overflow:hidden;border:5px solid #fff;transform:rotate(6deg);box-shadow:0 6px 10px -4px rgba(9,13,30,.5);background:#ddd}
+.gezicht img{width:236%;height:auto;max-width:none;margin:-8% 0 0 -92%}
+.plak{position:absolute;width:62px;height:20px;background:rgba(255,255,255,.62);clip-path:polygon(3% 0,100% 6%,97% 100%,0 92%);z-index:3}
+.note .plak{right:4px;top:-27px;transform:rotate(-8deg)}
+.note .label{min-height:54px;padding:0 20px}
+.note .tel{margin:14px 0 0;font-size:16.5px}
+.note .tel a{font-weight:700;display:inline-block;padding:10px 0}
+
+/* ---------- pagina 2: het probleem ---------- */
+.p2{--r:.6deg;padding-top:26px}
+.p2 h2{margin-bottom:16px}
+table.droogtabel{width:100%;table-layout:fixed;border-collapse:collapse;margin:20px 0 6px;font:400 12px/1.4 var(--lees);color:#555a63}
+.droogtabel caption{caption-side:top;text-align:left;font:italic 400 14px/1.4 var(--lees);color:var(--dry);padding-bottom:7px}
+.droogtabel th,.droogtabel td{border:1px solid var(--lijn);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:manual}
+.droogtabel th{font-weight:700;background:#eef0f3}
+.droogtabel th:nth-child(1){width:37%}.droogtabel th:nth-child(2){width:26%}
+.droogtabel td:last-child{color:var(--ink);font-weight:700;font-size:14.5px}
+.droogtabel .u{white-space:normal}
+.kant{margin:2px 0 20px;text-align:right}
+.kant span{display:inline-block;transform:rotate(-3deg)}
+
+/* ---------- pagina 7: wat je krijgt ---------- */
+.p7{--r:-.7deg;margin-top:-14px;z-index:2;--sy:14px;--sb:14px;--sa:.6}
+.p7 h2{margin:6px 0 20px}
+.oftewel{margin:-4px 0 6px 12%;font-size:25px}
+.oftewel span{display:inline-block;transform:rotate(-4deg)}
+.p7 .groot{margin-bottom:.9em}
+.rij{position:relative}
+.aant{display:block;margin:-.5em 0 .7em 8%;transform:rotate(-3.4deg)}
+.aant.pen{transform:rotate(2.2deg);margin-left:22%}
+
+/* ---------- pagina 23: de cases, in stukken geknipt ---------- */
+.p23{--r:.5deg;padding-bottom:0}
+.p23 h2{margin:4px 0 12px}
+.p23 .pen{margin:0 0 16px;text-align:right}
+.p23 .pen span{display:inline-block;transform:rotate(-2.5deg)}
+.p23 .afknip{margin:0 -20px;padding:0;min-height:26px}
+.case{position:relative;margin-top:54px}
+.case .waar{font:500 15.5px/1.4 var(--kop);color:var(--ink);margin:6px 0 14px}
+.case p{margin-bottom:.8em}
+.case .rol{font-size:15.5px;border-top:1px solid #c9ccd3;padding-top:10px;margin:14px 0 0}
+.case .telt{margin:12px 0 4px;font-size:25px;line-height:1.08}
+.case .telt span{display:inline-block;transform:rotate(-1.6deg)}
+.foto{position:relative;margin:0;background:#fff;padding:6px;box-shadow:0 14px 18px -10px rgba(9,13,30,.65)}
+.foto img{width:100%;height:auto}
+.foto .plak{background:rgba(178,245,234,.8);left:38%;top:-10px;transform:rotate(-3deg)}
+.polaroid{padding:6px 6px 0}
+.polaroid figcaption{font:400 21px/1.05 var(--hand);color:var(--ink);padding:8px 4px 10px;text-align:center}
+/* een eigen thuis: de bordstrook */
+.bordwrap{position:relative}
+.bordwrap::before{content:"";position:absolute;left:18px;top:24px;bottom:24px;border-left:3px dotted rgba(255,255,255,.6)}
+.bord{list-style:none;margin:0;padding:0 0 0 46px}
+.vak{--r:-2deg;padding:13px 14px 14px;margin:0 0 10px;min-height:58px;border:3px solid var(--ink);font:800 16.5px/1.2 var(--kop);color:var(--ink);box-shadow:0 8px 10px -6px rgba(9,13,30,.7)}
+.vak:nth-child(2){--r:2.4deg;--x:10px;--tr:90deg}
+.vak:nth-child(3){--r:-3.2deg;--x:-4px}
+.vak:nth-child(4){--r:1.6deg;--x:14px;--tr:90deg}
+.vak:nth-child(5){--r:-1.4deg;--x:2px}
+.vak:nth-child(6){--r:3deg;--x:8px}
+.vak small{display:block;font:400 24px/1.05 var(--hand);color:var(--marker);margin-top:3px}
+.vak.start{border-color:var(--coral)}
+.vak.hulp{background:var(--mint)}
+.pion{position:absolute;left:8px;top:14px;width:22px;height:34px;z-index:2}
+.pion::before{content:"";position:absolute;left:4px;top:0;width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.pion::after{content:"";position:absolute;left:0;bottom:0;width:22px;height:22px;border-radius:11px 11px 3px 3px;background:var(--coral)}
+.thuis .vel{margin-top:14px;--r:.9deg}
+.vrij{font-size:20px;margin:8px 0 0;color:#fff;text-align:right}
+/* koffer: grote foto, kofferlabel */
+.koffer .f1{transform:rotate(-2.4deg);margin:0 -4px}
+.koffer .f2{width:54%;margin:-46px 0 0 auto;transform:rotate(5deg);z-index:2}
+.etiket{--papier:var(--mint);--r:1.8deg;--cut:polygon(30px 0,100% 0,100% 100%,30px 100%,0 calc(100% - 30px),0 30px);margin:-22px 6px 0 0;padding:26px 20px 24px 46px;--sy:12px;--sa:.55}
+.etiket .gat{position:absolute;left:13px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--desk)}
+.etiket p{color:var(--ink)}
+.etiket .rol{border-color:rgba(46,58,89,.35)}
+/* beta&tech: ruitjespapier */
+.beta{--r:-.8deg;padding-top:14px}
+.beta .f1{transform:rotate(2.2deg);margin:-34px -8px 22px 14px}
+.beta blockquote{margin:8px 0 18px;font:300 clamp(23px,6.2vw,34px)/1.22 var(--kop);color:var(--ink);letter-spacing:-.015em}
+.beta blockquote p{margin:0}
+.beta blockquote footer{font:400 15.5px/1.4 var(--lees);margin-top:8px;color:var(--text)}
+.cijfer{display:flex;align-items:center;gap:16px;margin:12px 0 8px}
+.cijfer .o{font:400 46px/1 var(--hand);color:var(--marker);padding:6px 12px;transform:rotate(-6deg)}
+/* drinkwater: de dilemmakaart */
+.kaarten{position:relative;width:min(250px,72%);margin:0 0 0 14%}
+.speelkaart{position:relative;border-radius:14px;padding:18px 18px 20px;min-height:310px;background:#fff;box-shadow:0 14px 18px -8px rgba(9,13,30,.7);transform:rotate(4.5deg)}
+.speelkaart.rug{position:absolute;inset:0;transform:rotate(-7deg) translate(-22px,8px);border:10px solid #fff;box-shadow:0 10px 14px -8px rgba(9,13,30,.7)}
+.speelkaart .soort{font:800 15px/1 var(--kop);color:var(--ink);border-bottom:3px solid var(--coral);padding-bottom:8px;margin:0 0 12px;display:flex;justify-content:space-between}
+.speelkaart .soort span{font-weight:500}
+.speelkaart p{font:500 16.5px/1.38 var(--kop);color:var(--ink);margin:0 0 12px}
+.speelkaart ul{list-style:none;margin:0;padding:0;font:400 15.5px/1.35 var(--lees);color:var(--text)}
+.speelkaart li{border:2px solid var(--ink);border-radius:8px;padding:7px 10px;margin-top:8px}
+.speelkaart li b{font:800 15.5px var(--kop);margin-right:6px}
+.bijkaart{margin:28px 0 22px 8%;font-size:22px;line-height:1.08;color:#fff;transform:rotate(-2deg);max-width:280px}
+.water .vel{--r:-1.2deg}
+
+/* ---------- pagina 41: werkwijze ---------- */
+.p41{--r:.4deg;z-index:2}
+.p41 h2{margin:6px 0 22px}
+.eerst{margin:0 0 22px}
+.eerst b{font:800 19px var(--kop)}
+.routewrap{position:relative}
+.routewrap svg.lijn{left:8px;top:14px;width:40px;height:calc(100% - 48px)}
+.route{list-style:none;margin:0;padding:0 0 0 66px}
+.route li{position:relative;padding:0 0 26px}
+.route li:last-child{padding-bottom:0}
+.fiche{position:absolute;left:-66px;top:-8px;width:52px;height:52px;border-radius:50%;border:3px solid var(--coral);display:grid;place-items:center;font:400 34px/1 var(--hand);color:var(--ink);box-shadow:0 6px 8px -4px rgba(9,13,30,.45);transform:rotate(var(--r,-6deg))}
+.route li:nth-child(even) .fiche{--r:8deg;left:-62px}
+.route li:nth-child(3) .fiche{--r:-12deg;left:-70px}
+.route h3{font-size:21px;margin-bottom:4px}
+.route p{margin:0}
+.zoz{margin:26px 0 0;text-align:right}
+.zoz span{display:inline-block;transform:rotate(-4deg);font-size:30px}
+.geel{position:relative;z-index:3;margin:22px -4px -76px 16%;padding:18px 18px 16px;background:var(--mint);color:var(--ink);transform:rotate(-3.6deg);box-shadow:0 16px 18px -12px rgba(9,13,30,.6);font-size:16.5px;line-height:1.5}
+.geel p{margin:0}
+
+/* ---------- de achterkant: prijzen ---------- */
+.achter{--papier:#f4f6fa;--r:-.9deg;margin-top:30px;padding-top:74px;overflow:hidden}
+.doorschijn{position:absolute;inset:26px 20px;z-index:-1;transform:scaleX(-1);opacity:.05;font:400 10px/1.5 var(--lees);color:#000;text-align:justify;overflow:hidden}
+.doorschijn::before{content:var(--ambt) " " var(--ambt) " " var(--ambt)}
+.achter h2{margin-bottom:26px}
+.prijs{position:relative;margin:0 0 26px}
+.prijs .bedrag{margin:0;font:400 clamp(58px,17vw,104px)/.95 var(--hand);color:var(--marker);display:inline-block;transform:rotate(-2.5deg);white-space:nowrap}
+.prijs .bedrag small{font-size:.4em;color:var(--ink)}
+.prijs h3{font-size:21px;margin:8px 0 4px}
+.prijs p{margin:0;max-width:34em}
+.pr2{margin-left:8%}.pr2 .bedrag{transform:rotate(1.6deg)}
+.pr3{margin-left:16%}.pr3 .bedrag{transform:rotate(-4deg)}
+.vormen{margin:8px 0 0;border-top:1px solid #c9ccd3;padding-top:14px}
+
+/* ---------- formulier 12-C: voor wie ---------- */
+.p63{--r:-2.2deg;margin:-22px 14px 0 2px;z-index:3;--sy:16px;--sb:14px;--sa:.6;padding-top:20px}
+.p63 h2{margin:4px 0 16px;font-size:clamp(27px,7.4vw,44px)}
+.vink{list-style:none;margin:0 0 20px;padding:0}
+.vink li{position:relative;padding:5px 0 9px 44px;min-height:40px}
+.vink li::before{content:"";position:absolute;left:0;top:7px;width:24px;height:24px;border:1.5px solid #8b8f99}
+.vink svg.s{left:-3px;top:-1px;width:38px;height:38px}
+.p63 h3{font-size:20px;margin:0 0 8px}
+
+/* ---------- pagina 79: opsteller ---------- */
+.p79{--r:.7deg;margin-top:76px;padding-top:24px}
+.p79 h2{margin:0 0 16px}
+.portret{position:relative;float:right;width:46%;margin:-52px -12px 10px 14px;transform:rotate(4.5deg);z-index:2}
+.portret img{width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:60% 0;border:6px solid #fff;box-shadow:0 12px 16px -8px rgba(9,13,30,.65)}
+.clip{position:absolute;left:28px;top:-26px;width:26px;height:64px;z-index:3}
+.clip path{fill:none;stroke:#8b93a8;stroke-width:3;stroke-linecap:round}
+.feiten{clear:both;margin:22px 0 0;padding:0}
+.feiten div{display:grid;grid-template-columns:118px 1fr;align-items:end;gap:10px;border-bottom:1px dotted #8b8f99;padding:7px 0 2px}
+.feiten dt{font:400 14px/1.35 var(--lees);color:var(--dry);padding-bottom:3px}
+.feiten dd{margin:0;font:400 25px/1.05 var(--hand);color:var(--ink)}
+.feiten div:nth-child(odd) dd{transform:rotate(-1.4deg);transform-origin:left}
+.quote{margin:34px -4px 0 -14px;position:relative;z-index:3}
+.quote p{position:relative;isolation:isolate;margin:0;padding:18px 18px 18px 22px;font:800 20px/1.3 var(--kop);color:var(--ink);transform:rotate(-3.2deg)}
+.quote p::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--coral);clip-path:polygon(0 2%,100% 0,99% 98%,2% 100%)}
+.quote footer{margin:18px 0 0 16px;font:400 15.5px/1.4 var(--lees);color:var(--text)}
+
+/* ---------- pagina 84: het lege vel ---------- */
+.p84{--r:-.4deg;margin-top:64px;padding-bottom:0}
+.p84 h2{margin:0 0 10px}
+.p84 .eindelijk{margin:2px 8px 12px 0;text-align:right}
+.p84 .eindelijk span{display:inline-block;transform:rotate(-3deg)}
+.direct{margin:14px 0 0;padding:0;list-style:none}
+.direct a{display:inline-block;padding:11px 0;font-weight:700;color:var(--ink);font-size:18px}
+.p84 form{margin:16px 0 0}
+.p84 label{display:block;font:400 14px/1.4 var(--lees);color:var(--dry);margin-top:14px}
+.p84 input,.p84 textarea{display:block;width:100%;border:0;border-bottom:1.5px solid #8b93a8;border-radius:0;background-color:transparent;font:400 25px/1.3 var(--hand);color:var(--ink);padding:6px 2px 4px;min-height:46px}
+.p84 textarea{min-height:184px;line-height:46px;padding-top:0;padding-bottom:0;border-bottom:0;resize:none;overflow:hidden;background-image:repeating-linear-gradient(transparent 0 44.5px,#8b93a8 44.5px 46px);background-attachment:local}
+.p84 input:focus-visible,.p84 textarea:focus-visible{outline:0;background-color:rgba(178,245,234,.5)}
+.p84 .label{margin-top:22px;min-height:56px;padding:0 22px}
+.p84 .uitleg{font-size:15px;color:var(--dry);margin:10px 0 0}
+.daarna-kop{margin:30px 0 12px;font-size:26px}
+.daarna-kop span{display:inline-block;transform:rotate(-2.4deg)}
+.daarna{margin:0;padding:0;list-style:none;counter-reset:d}
+.daarna li{counter-increment:d;position:relative;padding:0 0 12px 40px}
+.daarna li::before{content:counter(d) ".";position:absolute;left:4px;top:-6px;font:400 30px/1.2 var(--hand);color:var(--marker)}
+.p84 .afknip{margin:30px -20px 0;padding:0;min-height:8px}
+/* het kaartje dat je meeneemt */
+.kaartje{position:relative;isolation:isolate;margin:0 4px;padding:22px 20px 22px;color:var(--ink);--x:6px;--y:18px;--r:2.6deg}
+.kaartje::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),0 100%)}
+.kaartje h3{font-size:22px;margin:0 0 2px}
+.kaartje p{margin:0}
+.kaartje .gegevens{font-size:17px;line-height:1.6;margin:8px 0 12px}
+.kaartje .gegevens a{font-weight:700;display:inline-block;padding:7px 0}
+.kaartje .bewaar{display:inline-block;font:800 19px/1.25 var(--kop);padding:12px 0 6px;text-decoration:none;border-bottom:4px solid var(--coral)}
+.kaartje .klein{font-size:13.5px;color:var(--dry);margin-top:16px}
+.einde{height:70px}
+
+/* ---------- beweging ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* het ene geregisseerde moment: de stift gaat door de nota, daarna plakt de kop erop */
+  .js .streep{clip-path:inset(-60% 100% -60% -2%);transition:clip-path .16s linear}
+  .js .in .streep,.js .streep.klaar{clip-path:inset(-60% -2% -60% -2%)}
+  .js .hero .fig svg.s{clip-path:inset(-10% 100% -10% -5%);transition:clip-path .3s linear .55s}
+  .js .hero .in .fig svg.s{clip-path:inset(-10% -5% -10% -5%)}
+  .strook{animation:plak .26s cubic-bezier(.2,1.5,.4,1) both}
+  .strook:nth-child(1){animation-delay:1.2s}.strook:nth-child(2){animation-delay:1.34s}
+  .strook:nth-child(3){animation-delay:1.48s}.strook:nth-child(4){animation-delay:1.62s}
+  .k1{animation:schrijf .45s steps(12) 2s both}
+  @keyframes plak{from{opacity:0;scale:1.5;translate:0 -18px}to{opacity:1;scale:1;translate:0 0}}
+  @keyframes schrijf{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -8% -30% -5%)}}
+  html.io .tl .draw{clip-path:inset(-40% 100% -40% -6%);transition:clip-path .8s cubic-bezier(.5,0,.3,1) .2s}
+  html.io .tl .draw.v{clip-path:inset(-3% -40% 100% -40%)}
+  html.io .tl.in .draw,html.io .tl.in .draw.v{clip-path:inset(-40% -8% -40% -8%)}
+  html.io .tl mark{background-size:0% 58%;transition:background-size .8s ease .25s}
+  html.io .tl.in mark{background-size:100% 58%}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .tl{view-timeline-name:--tl;view-timeline-axis:block}
+    .tl .draw{animation:veeg linear both;animation-timeline:--tl;animation-range:entry 35% cover 30%}
+    .tl .draw.v{animation-name:veegv}
+    .tl mark{animation:kleur linear both;animation-timeline:--tl;animation-range:entry 40% cover 30%}
+    .tl.lang .draw{animation-range:cover 12% cover 62%}
+    .tl .pion{animation:zak linear both;animation-timeline:--tl;animation-range:cover 22% cover 62%}
+    .tl .schaar{animation:knip linear both;animation-timeline:--tl;animation-range:entry 40% cover 55%}
+    .tl .los{animation:los linear both;animation-timeline:--tl;animation-range:entry 20% cover 30%}
+    .p84 .schaar{animation-range:cover 55% cover 82%}
+    footer.tl .los{animation-range:entry 20% entry 100%}
+    @keyframes veeg{from{clip-path:inset(-40% 100% -40% -6%)}to{clip-path:inset(-40% -8% -40% -8%)}}
+    @keyframes veegv{from{clip-path:inset(-3% -40% 100% -40%)}to{clip-path:inset(-3% -40% -3% -40%)}}
+    @keyframes kleur{from{background-size:0% 58%}to{background-size:100% 58%}}
+    @keyframes zak{from{top:14px}to{top:calc(100% - 52px)}}
+    @keyframes knip{from{left:0}to{left:calc(100% - 26px)}}
+    @keyframes los{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}}
+  }
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- breder ---------- */
+@media (min-width:380px){.logo{font-size:16px}.top{padding:7px 14px;gap:10px}.label{padding:0 16px}table.droogtabel{font-size:13px}.droogtabel th:nth-child(1){width:auto}.droogtabel th:nth-child(2){width:27%}}
+@media (min-width:700px){
+  :root{--h1s:54px;--rompmin:calc(74px + 5.3 * var(--h1s) + 30px)}
+  body{font-size:18px}
+  .top{padding:10px 28px}
+  .logo{font-size:18px}
+  .label .l{display:inline}.label .s{display:none}
+  main{padding:0 28px}
+  .vel{padding:40px 48px 46px}
+  .pagina{margin-top:70px}
+  .droogkop{font-size:12px;grid-template-columns:26px 1fr auto}
+  .dood{font-size:13px}
+  .pen{font-size:27px}.stift{font-size:36px}
+  .hero{padding-top:18px}
+  .nota{max-width:660px;padding:30px 40px 0}
+  .nota .droogkop{font-size:10.5px}
+  .droog{max-height:none;overflow:visible}
+  .droog .dood{font-size:11.5px}.droog .par{font-size:12px}
+  h1{top:74px;left:14px}
+  .k1{font-size:40px;bottom:0}
+  .afknip{margin:14px -40px 0;padding:14px 40px 14px 76px;min-height:60px}
+  .hint{font-size:27px}
+  .note{max-width:420px;margin:8px 12px 0 auto;padding:26px 26px 24px}
+  .note p{font-size:17.5px}
+  .gezicht{width:108px;height:126px;top:-30px;right:-14px}
+  .note .ikben{padding-right:100px;min-height:92px}
+  .note .plak{top:-40px}
+  .p2{max-width:640px;margin-left:2%}
+  .droogtabel{font-size:15px}.droogtabel td:last-child{font-size:16px}
+  .droogtabel th,.droogtabel td{padding:9px 11px}
+  .p7{max-width:660px;margin-left:auto;margin-top:-30px}
+  .p23{max-width:600px;margin-left:6%}
+  .p23 .afknip{margin:0 -48px}
+  .case{margin-top:80px;max-width:640px}
+  .bord{padding-left:60px;max-width:440px}
+  .bordwrap::before{left:24px}.pion{left:14px}
+  .vak{font-size:18px}
+  .vrij{max-width:440px}
+  .koffer{margin-left:auto}
+  .beta{margin-left:4%}
+  .water{margin-left:auto;margin-right:3%}
+  .kaarten{width:270px;margin-left:16%}
+  .bijkaart{font-size:25px}
+  .p41{max-width:660px}
+  .route{padding-left:86px}
+  .routewrap svg.lijn{left:20px}
+  .fiche{left:-86px;width:62px;height:62px;font-size:40px}
+  .route li:nth-child(even) .fiche{left:-80px}.route li:nth-child(3) .fiche{left:-90px}
+  .route h3{font-size:25px}
+  .geel{max-width:360px;margin-left:auto;margin-right:-20px;font-size:17.5px}
+  .achter{max-width:640px;margin-left:auto;padding-top:90px}
+  .doorschijn{inset:40px 48px;font-size:11.5px}
+  .p63{max-width:500px;margin:-34px 0 0 5%;padding:30px 40px 34px}
+  .p79{max-width:620px;margin-left:auto;margin-right:6%;margin-top:110px}
+  .portret{width:230px;margin:-90px -30px 14px 26px}
+  .feiten div{grid-template-columns:200px 1fr}
+  .feiten dd{font-size:28px}
+  .quote{max-width:500px;margin:44px 0 0 -30px}
+  .quote p{font-size:23px;padding:22px 24px}
+  .quote footer{margin-left:34px}
+  .p84{max-width:660px;margin-left:5%;margin-top:90px}
+  .p84 .afknip{margin:36px -48px 0}
+  .kaartje{max-width:440px;margin-left:5%;padding:26px 30px}
+}
+@media (min-width:700px) and (max-width:999px){
+  :root{--rompmin:calc(74px + 5.3 * var(--h1s) + 12px)}
+}
+@media (min-width:1000px) and (max-width:1099px){
+  :root{--h1s:50px}
+  .hero{min-height:calc(100svh - 66px)}
+  .nota{max-width:560px;margin-left:3%}
+  h1{left:20px}
+  .strook:nth-child(2){transform:rotate(1.4deg) translateX(40px)}
+  .strook:nth-child(4){transform:rotate(2.2deg) translateX(70px)}
+  .note{position:absolute;right:1%;top:max(300px,38svh);margin:0;width:340px;max-width:none}
+}
+@media (min-width:1100px){
+  :root{--h1s:clamp(60px,5.6vw,84px);--rompmin:calc(92px + 5.3 * var(--h1s) + 60px)}
+  main{padding:0 44px}
+  h2{font-size:58px}
+  .pen{font-size:29px}
+  .hero{min-height:calc(100svh - 66px);padding-top:26px}
+  .nota{margin-left:4%;max-width:680px;padding:36px 46px 0;--r:-1.4deg}
+  .droog .dood{font-size:13px;line-height:1.55;margin-bottom:12px}.droog .par{font-size:13.5px}
+  .breed{display:block}
+  h1{top:92px;left:56px}
+  .strook:nth-child(2){transform:rotate(1.4deg) translateX(48px)}
+  .strook:nth-child(3){transform:rotate(-1.1deg) translateX(12px)}
+  .strook:nth-child(4){transform:rotate(2.2deg) translateX(96px)}
+  .k1{font-size:50px;right:4px;bottom:0}
+  .afknip{margin:10px -46px 0;padding:16px 46px 16px 90px}
+  .note{position:absolute;right:2%;top:max(330px,40svh);margin:0;width:410px;max-width:none;transform:rotate(2.4deg)}
+  .gezicht{width:132px;height:154px;right:-22px;top:-66px}
+  .note .ikben{padding-right:118px;min-height:96px}
+  .note .plak{right:14px;top:-78px}
+  .p2{display:grid;grid-template-columns:1fr 1.05fr;gap:8px 56px;max-width:1120px;margin-left:5%;padding:44px 64px 54px}
+  .p2 .droogkop,.p2 h2{grid-column:1/-1}
+  .p2 h2{max-width:13em}
+  .p2 .links{grid-column:1}.p2 .rechts{grid-column:2;grid-row:3/5;align-self:center}
+  .p7{max-width:860px;padding:56px 270px 56px 64px;margin-top:-64px;--r:1.3deg}
+  .p7 .groot{font-size:30px}
+  .aant,.aant.pen{position:absolute;left:calc(100% + 24px);top:.1em;width:210px;margin:0}
+  .oftewel{margin-left:30%}
+  .p23{max-width:760px;margin-left:9%;padding:44px 64px 0}
+  .p23 .afknip{margin:0 -64px}
+  .case{max-width:none;margin-top:110px}
+  .thuis{display:grid;grid-template-columns:400px 1fr;gap:70px;align-items:start;max-width:1120px}
+  .bord{max-width:none;padding-left:64px}
+  .vak{font-size:19px;padding:16px 18px;min-height:66px}
+  .vak:nth-child(2){--x:26px}.vak:nth-child(4){--x:34px}.vak:nth-child(6){--x:18px}
+  .thuis .vel{margin-top:70px;padding:50px 56px;--r:1.6deg}
+  .koffer{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;max-width:1180px;margin:150px 0 0 auto}
+  .koffer .fotos{grid-column:1;grid-row:1}
+  .koffer .f1{margin:0 0 0 -30px;transform:rotate(-3.2deg)}
+  .koffer .f2{width:46%;margin:-150px 0 0 -44px;transform:rotate(-6deg)}
+  .etiket{grid-column:2;grid-row:1;margin:0 0 30px -70px;padding:40px 40px 36px 70px;--r:3.2deg;--cut:polygon(44px 0,100% 0,100% 100%,44px 100%,0 calc(100% - 44px),0 44px);z-index:2}
+  .etiket .gat{left:20px;width:20px;height:20px}
+  .beta{display:grid;grid-template-columns:1.1fr 1fr;gap:0 54px;max-width:1140px;margin:190px 0 0 2%;padding:44px 60px 56px;--r:-1.5deg}
+  .beta .f1{grid-row:1/4;margin:-120px 0 0 -90px;transform:rotate(-3.8deg)}
+  .beta header,.beta blockquote{grid-column:2}
+  .beta .rest{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0 54px;margin-top:34px}
+  .beta .cijfer{margin-top:0}
+  .water{display:grid;grid-template-columns:330px 1fr;gap:90px;align-items:center;max-width:1040px;margin:130px 3% 0 auto}
+  .water .kaarten{width:290px;margin:0 0 0 30px}
+  .water .vel{padding:48px 54px;--r:-2deg}
+  .bijkaart{margin-left:-10%}
+  .p41{max-width:none;padding:48px 70px 60px;margin-right:6%}
+  .p41 .dood{max-width:560px}
+  .p41 h2{max-width:15em;margin-bottom:40px}
+  .p41 .stappen{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 80px;align-items:start}
+  .p41 .eerst{grid-column:1;grid-row:1;font-size:19px}
+  .p41 .routewrap{grid-column:2;grid-row:1/4}
+  .p41 .zoz{grid-column:2;grid-row:4}
+  .geel{grid-column:1;grid-row:2;margin:30px 0 0 -110px;transform:rotate(-5deg);max-width:340px}
+  .achter{max-width:1000px;padding:110px 70px 130px;margin-top:40px;--r:1deg}
+  .prijs{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:center;margin-bottom:34px}
+  .pr2{margin-left:70px}.pr3{margin-left:140px}
+  .prijs h3{margin-top:0}
+  .p63{max-width:560px;margin:-70px 0 0 3%;padding:36px 48px 40px;--r:-3.4deg}
+  .p79{max-width:900px;margin:60px 8% 0 auto;padding:44px 70px 60px;--r:1.2deg}
+  .portret{width:280px;margin:-110px -120px 20px 40px;transform:rotate(6deg)}
+  .feiten{max-width:560px}
+  .feiten div{grid-template-columns:230px 1fr}
+  .quote{max-width:560px;margin:56px 0 0 -150px}
+  .quote p{transform:rotate(-4.6deg)}
+  .quote footer{margin:26px 0 0 160px}
+  .p84{max-width:1100px;margin:110px 0 0 6%;display:grid;grid-template-columns:1.2fr 1fr;gap:0 70px;padding:44px 70px 0}
+  .p84 .droogkop,.p84 .eindelijk,.p84 .afknip{grid-column:1/-1}
+  .p84 .afknip{margin:44px -70px 0}
+  .p84 form{margin-top:6px}
+  .daarna-kop{margin-top:20px}
+  .direct{margin-top:86px}
+  .kaartje{margin-left:calc(6% + 70px);max-width:470px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="top">
+  <a class="logo" href="#top" aria-label="De Creatieve Maan, naar boven">De Creatieve M<span>(a)</span>an</a>
+  <a class="label" href="#contact"><span class="l">Plan een kennismaking</span><span class="s">Kennismaken</span></a>
+</header>
+
+<main id="inhoud">
+
+<!-- pagina 1 van 84: de nota waarmee het gesprek niet lukt. Dan komt de stift. -->
+<section class="hero" id="top">
+  <div class="vel nota tl" id="nota">
+    <div class="droogkop" aria-hidden="true">
+      <div class="wapen"></div>
+      <div>Afdeling Beleid, Strategie en Verandering<br>Kenmerk BSV/0317-b, versie 0.9 (concept)</div>
+      <div>Bijlage 3<br>pagina 1 van 84</div>
+    </div>
+    <div class="nota-romp">
+      <div class="droog" aria-hidden="true">
+        <p class="par">2.3.1&nbsp;&nbsp;Communicatieve interventies ten behoeve van draagvlakvergroting</p>
+        <p class="dood">Teneinde het bewustzijn omtrent de problematiek binnen de doelgroep te vergroten, wordt voorgesteld de bestaande communicatiemiddelen te continueren en waar mogelijk te intensiveren. Hiertoe wordt in het derde kwartaal een plenaire presentatie verzorgd (sheets 14 tot en met 61), aangevuld met een informatiefolder en een terugkoppeling via het lijnmanagement.</p>
+        <figure class="fig breed">
+          <div class="staven"><i style="height:52%"></i><i style="height:50%"></i><i style="height:51%"></i><i style="height:47%"></i><i style="height:48%"></i><i style="height:45%"></i></div>
+          <figcaption>Figuur 7. Betrokkenheid per kwartaal (index).</figcaption>
+          <svg class="s" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 12C30 30 62 28 94 20C60 40 30 46 8 56C36 62 66 66 92 84"/></svg>
+        </figure>
+        <p class="dood">Uit de evaluatie van eerdere trajecten (zie bijlage 7, tabel 12b) blijkt dat de boodschap door een meerderheid van de respondenten als ‘bekend’ wordt aangemerkt. Een gedragsverandering is vooralsnog niet waargenomen. Geadviseerd wordt de frequentie van de nieuwsbrief te verhogen.</p>
+        <p class="dood">De stuurgroep neemt kennis van bovenstaande en besluit tot het instellen van een werkgroep, die in het vierde kwartaal rapporteert over mogelijke vervolgstappen.</p>
+        <p class="dood breed">Voor de onderliggende analyse wordt verwezen naar hoofdstuk 4 van het hoofdrapport, alsmede naar de bijlagen 5 tot en met 11. Zie voor de planning paragraaf 2.3.4 en verder. Het onderwerp wordt geagendeerd voor het eerstvolgende afdelingsoverleg, onder voorbehoud van instemming van het managementteam.</p>
+      </div>
+      <h1><span class="strook">Het spel opent</span> <span class="strook">het gesprek</span> <span class="strook">dat eerst</span> <span class="strook">niet lukte.</span></h1>
+      <p class="k1 stift" aria-hidden="true" data-wiebel>Mag ik even?</p>
+    </div>
+    <div class="afknip" aria-hidden="true">
+      <div class="knip"><svg class="schaar" viewBox="0 0 26 24"><circle cx="5" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><path d="M8 7L25 18M8 17L25 6"/></svg></div>
+      <p class="hint pen"><span class="voor" data-wiebel><svg viewBox="0 0 34 16"><path d="M2 12C8 2 12 14 18 6S28 4 32 9"/></svg>streep gerust mee</span><span class="na" data-wiebel>zie je, dat lucht op</span></p>
+    </div>
+    <canvas class="kras" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="note">
+    <span class="plak" aria-hidden="true"></span>
+    <div class="gezicht"><img src="huisstijl/v1-portret.jpg" alt="Jan-Willem Manenschijn" width="480" height="480"></div>
+    <p class="ikben"><b>Ik ben Jan-Willem.</b> Ik maak van een complex maatschappelijk vraagstuk een spel dat mensen samen aan tafel spelen.</p>
+    <p>Ze voelen in korte tijd waar het om gaat. Daarna staan ze open voor het gesprek over oplossingen.</p>
+    <a class="label" href="#contact">Plan een kennismaking</a>
+    <p class="tel">of bel <a href="tel:+31628087758">06 28 08 77 58</a></p>
+  </div>
+</section>
+
+<!-- pagina 2 van 84: het probleem -->
+<section class="vel pagina p2 so tl" aria-labelledby="h-probleem">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>2.3.2 Evaluatie eerder ingezette middelen</div><div>pagina 2 van 84</div></div>
+  <h2 id="h-probleem">Je hebt het al uitgelegd en toch <span class="u">landt het niet<svg class="s draw" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9C40 3 90 13 140 7S230 4 298 8"/></svg></span></h2>
+  <div class="links">
+    <p>Je gaf een presentatie. Je stuurde een rapport rond. Mensen knikten en gingen door met hun dag.</p>
+  </div>
+  <div class="rechts">
+    <table class="droogtabel">
+      <caption>Tabel 4. Eerder ingezette middelen en waargenomen effect</caption>
+      <thead><tr><th scope="col">Onderwerp</th><th scope="col">Middel</th><th scope="col">Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Kernwaarden</td><td>Presentatie</td><td>Iedereen leunde achterover.</td></tr>
+        <tr><td>Dakloosheid</td><td>Rapport</td><td>Mensen stonden er niet voor open.</td></tr>
+        <tr><td>Duurzaamheids&shy;strategie</td><td>Video</td><td>Gehoord. <span class="u">Niemand ging het doen.<svg class="s dun draw" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 9C40 3 90 13 140 7S230 4 298 8"/></svg></span></td></tr>
+      </tbody>
+    </table>
+    <p class="kant pen" aria-hidden="true"><span data-wiebel>herkenbaar?</span></p>
+  </div>
+  <div class="links">
+    <p class="groot">In een spel maken spelers zelf keuzes en voelen ze zelf de gevolgen. Daarna <mark>willen ze erover praten</mark>, en daar begint de verandering.</p>
+  </div>
+</section>
+
+<!-- pagina 7 van 84: wat je krijgt -->
+<section class="vel pagina p7 k2 tl" aria-labelledby="h-krijgt">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>3.1 Randvoorwaarden en uitgangspunten</div><div>pagina 7 van 84</div></div>
+  <p class="dood" aria-hidden="true">De te ontwikkelen interventie dient laagdrempelig, schaalbaar en overdraagbaar te zijn, alsmede aan te sluiten bij de belevingswereld van de doelgroep, een en ander binnen de daartoe gestelde kaders en termijnen.</p>
+  <p class="oftewel pen" aria-hidden="true"><span data-wiebel>oftewel:</span></p>
+  <h2 id="h-krijgt">Een spel dat ook werkt als ik er niet bij ben</h2>
+  <p class="groot">Na het spel hebben spelers <mark>gevoeld waar het om gaat</mark>. Ze willen erover praten.</p>
+  <p class="groot">De inhoud mag complex zijn, <mark>het spel is eenvoudig</mark>. Er is geen dik regelboek: je leert het al spelend.</p>
+  <div class="rij"><p class="groot">Het werkt <span class="o">zonder mij.<svg class="s draw" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M30 14C80 -2 170 4 190 34C204 62 120 80 60 74C14 70 -6 44 14 24C26 12 60 6 110 8"/></svg></span> Je krijgt er standaard een spelleidershandleiding en een train-de-trainer bij, dus je eigen mensen begeleiden het.</p>
+  <span class="aant stift" aria-hidden="true" data-wiebel>dit is het verschil</span></div>
+  <div class="rij"><p class="groot"><span class="u">Binnen twee maanden<svg class="s draw" viewBox="0 0 300 20" preserveAspectRatio="none" style="height:.5em;bottom:-.32em"><path d="M2 7C50 2 110 11 170 5S250 3 298 7M12 17C80 12 180 19 288 14"/></svg></span> spelen we een eerste prototype met echte spelers. Je voelt meteen of het werkt.</p>
+  <span class="aant pen" aria-hidden="true" data-wiebel>eerst op papier, dat gaat het snelst</span></div>
+  <p class="groot">En het <mark>verdwijnt niet in de la</mark>. Mijn spellen worden na jaren nog gespeeld en bijbesteld, en dat gaat via mond-tot-mond.</p>
+</section>
+
+<!-- pagina 23 van 84: de referenties. Deze pagina wordt in stukken geknipt. -->
+<section class="vel pagina p23 tl" aria-labelledby="h-cases">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>Bijlage 4: Referentieprojecten</div><div>pagina 23 van 84</div></div>
+  <p class="dood" aria-hidden="true">In het kader van de verantwoording wordt hieronder een limitatieve opsomming gegeven van eerder gerealiseerde projecten, gerangschikt naar thema, doelgroep en looptijd (zie ook tabel 9).</p>
+  <h2 id="h-cases">Vier spellen waar het gesprek van op gang kwam</h2>
+  <p class="pen" aria-hidden="true"><span data-wiebel>deze pagina knip ik in stukken</span></p>
+  <div class="afknip" aria-hidden="true"><div class="knip"><svg class="schaar" viewBox="0 0 26 24"><circle cx="5" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><path d="M8 7L25 18M8 17L25 6"/></svg></div></div>
+</section>
+
+<!-- Een Eigen Thuis: de bordstrook, uit de nota geknipt -->
+<article class="case thuis" aria-labelledby="h-thuis">
+  <div class="tl lang">
+    <div class="bordwrap">
+      <ol class="bord" aria-label="Zo loopt het spel">
+        <li class="vak snipper los start">Je bent bijna bij een nieuw huis</li>
+        <li class="vak snipper los">Je raakt je relatie kwijt</li>
+        <li class="vak snipper los">Je slaapt bij vrienden op de bank</li>
+        <li class="vak snipper los">Je verliest je baan</li>
+        <li class="vak snipper los">Je vraagt om hulp <small>“je hebt nog een netwerk”</small></li>
+        <li class="vak los hulp">Helemaal onderaan: nu pas krijg je hulp</li>
+      </ol>
+      <span class="pion" aria-hidden="true"></span>
+    </div>
+    <p class="vrij pen" aria-hidden="true">vrij naar het spelbord</p>
+  </div>
+  <div class="vel sob">
+    <h3 id="h-thuis">Een Eigen Thuis</h3>
+    <p class="waar">Over dakloosheid, voor gemeenten. Gemaakt in 2023.</p>
+    <p>Bestuurders willen dakloosheid aanpakken, maar weten niet hoe het is om erin te belanden. In dit spel zak je in 15 minuten het bord af. Niemand haalt een eigen thuis.</p>
+    <p>Daarna kijken wethouders en bestuurders anders naar dakloosheid. Ze praten over wat ze in hun eigen gemeente kunnen doen. Vaak begeleiden ervaringsdeskundigen het spel.</p>
+    <p class="telt pen"><span>90+ exemplaren verkocht. Gemeenten spelen het elk jaar op Werelddaklozendag.</span></p>
+    <p class="rol"><b>Mijn rol.</b> Van A tot Z gemaakt, samen met Bram van Changekitchen en Suzanne van Raccoon Serious Games.</p>
+  </div>
+</article>
+
+<!-- De escape-koffer: grote foto en een kofferlabel -->
+<article class="case koffer" aria-labelledby="h-koffer">
+  <div class="fotos">
+    <figure class="foto f1"><span class="plak" aria-hidden="true"></span><img src="huisstijl/v1-koffer.jpg" alt="Drie mensen buigen zich over de puzzels uit de escape-koffer" width="900" height="600" loading="lazy"></figure>
+    <figure class="foto polaroid f2"><img src="huisstijl/v1-caravan.jpg" alt="Twee spelers in de escape-caravan, gezien door het raam" width="640" height="399" loading="lazy"><figcaption>zo begon het: in een caravan</figcaption></figure>
+  </div>
+  <div class="vel etiket">
+    <span class="gat" aria-hidden="true"></span>
+    <h3 id="h-koffer">De escape-koffer</h3>
+    <p class="waar">Over laaggeletterdheid, voor gemeenten, bibliotheken, banken en verzekeraars.</p>
+    <p>2,5 miljoen mensen in Nederland zijn laaggeletterd. Weinig mensen weten hoe groot dat is, en schaamte maakt het onzichtbaar.</p>
+    <p>In deze escape room in een koffer loop je vast op taal en krijg je frustrerende reacties als je om hulp vraagt. Je bouwt hem zelf op met de handleiding, voor maximaal 5 spelers, in 15 tot 20 minuten. Medewerkers herkennen laaggeletterdheid daarna eerder, omdat ze zelf hebben gevoeld hoe het is.</p>
+    <p class="telt pen"><span>Gespeeld op meer dan 200 locaties. Er komen nog elk jaar bestellingen bij.</span></p>
+    <!-- TODO: rol van Jan-Willem bij de escape-koffer aanvullen; aantal locaties controleren (Raccoon-site: 200+, eerder genoemd: 300+) -->
+    <p class="rol"><b>Mijn rol.</b> Gemaakt bij Raccoon Serious Games, waar ik creatief directeur was.</p>
+  </div>
+</article>
+
+<!-- Bèta&Tech: ruitjespapier uit de klas -->
+<article class="case beta vel ruit so tl" aria-labelledby="h-beta">
+  <figure class="foto f1"><span class="plak" aria-hidden="true"></span><img src="huisstijl/cases/betatech-1.jpg" alt="Twee leerlingen lossen een puzzel op in de techniek-escape room van de Bèta&amp;Tech Experience" width="1024" height="683" loading="lazy"></figure>
+  <header>
+    <h3 id="h-beta">Bèta&amp;Tech Experience</h3>
+    <p class="waar">Over techniek, voor vmbo klas 2. Loopt sinds 2020.</p>
+  </header>
+  <blockquote>
+    <p>“…dat techniek een breed begrip is en ze het nu associëren met ‘leuk’ in plaats van ‘saai’.”</p>
+    <footer>Docent, na de Bèta&amp;Tech Experience</footer>
+  </blockquote>
+  <div class="rest"><div>
+    <p><b>Het vraagstuk.</b> Steeds minder vmbo-leerlingen kiezen techniek. De voorlichting laat een verouderd beeld van het vak zien.</p>
+    <p><b>Het spel.</b> Eerst een les op school. Dan met de klas naar een ROC voor een mobiele techniek-escape room. Daarna terugkijken in de les. Elke leerling ontdekt zijn eigen rol in techniek.</p>
+    </div><div>
+    <div class="cijfer"><span class="o">8,8<svg class="s draw" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M30 14C80 -2 170 4 190 34C204 62 120 80 60 74C14 70 -6 44 14 24C26 12 60 6 110 8"/></svg></span><span>geven docenten gemiddeld.<br>5.275 leerlingen van 30 scholen deden mee.</span></div>
+    <p class="rol"><b>Mijn rol.</b> Bedenker en ontwerper van de hele experience. Ik ontwierp de escape room en bracht de partners bij elkaar. Het draait zonder mij: de docent begeleidt, het ROC is gastheer.</p>
+    </div></div>
+</article>
+
+<!-- Drinkwater onder Druk: een dilemmakaart -->
+<article class="case water" aria-labelledby="h-water">
+  <div>
+    <div class="kaarten">
+      <div class="speelkaart rug snipper" aria-hidden="true"></div>
+      <!-- TODO: vervangen door de tekst van een echte dilemmakaart uit het spel; dit is een voorbeeld van de werking, niet de echte kaart -->
+      <div class="speelkaart">
+        <p class="soort">Dilemma <span>jaar 3 van 10</span></p>
+        <p>Vorig jaar koos je een nieuwe techniek. Nu wil de omgeving weten wat dat voor hen betekent.</p>
+        <ul>
+          <li><b>A</b> Je neemt tijd voor het gesprek.</li>
+          <li><b>B</b> Je bouwt door.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bijkaart pen">Zo werkt een kaart. De echte dilemma's komen uit het onderzoek van PWN.</p>
+  </div>
+  <div class="vel k2">
+    <h3 id="h-water">Drinkwater onder Druk</h3>
+    <p class="waar">Over drinkwater, voor PWN. Net opgeleverd.</p>
+    <p><b>Het vraagstuk.</b> PWN wil vier jaar onderzoek naar natuurlijke waterzuivering delen op conferenties, zonder het op te dringen.</p>
+    <p><b>Het spel.</b> Spelers runnen tien jaar lang hun eigen drinkwaterbedrijf. Elke keuze leidt tot een nieuw dilemma over techniek, omgeving of risico's.</p>
+    <!-- TODO: quote van PWN toevoegen zodra die er is -->
+    <p><b>Wat het oplevert.</b> Tijdens en na het spel wisselen spelers kennis en ervaring uit. De eerste reacties van PWN volgen.</p>
+    <!-- TODO: rol bij PWN bevestigen; "concept en ontwerp" is een aanname -->
+    <p class="rol"><b>Mijn rol.</b> Concept en ontwerp van het spel.</p>
+  </div>
+</article>
+
+<!-- pagina 41 van 84: werkwijze -->
+<section class="vel pagina p41 sb tl" aria-labelledby="h-werk">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>5. Planning en fasering</div><div>pagina 41 van 84</div></div>
+  <div class="kopkant">
+    <p class="dood" aria-hidden="true">Fase 1a (initiatie) vangt aan na bestuurlijke besluitvorming en wordt gevolgd door fase 1b (verkenning), waarna in fase 2 tot en met 6 de verdere uitwerking, afstemming, toetsing, bijstelling en borging plaatsvinden.</p>
+    <h2 id="h-werk">Vijf vaste mijlpalen, zodat je altijd weet waar we staan</h2>
+  </div>
+  <div class="stappen">
+    <p class="eerst"><b>Eerst de kennismaking.</b> We verkennen je vraagstuk, doel, budget en planning. Vaak noem ik al een prijsrange en eerste ideeën.</p>
+    <div class="routewrap tl lang">
+      <svg class="s lijn draw v" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C2 90 38 170 20 250S4 420 22 500S36 670 18 750S8 920 20 1000"/></svg>
+      <ol class="route">
+        <li><span class="fiche snipper" aria-hidden="true">1</span><h3>Conceptkeuze</h3><p>Ik werk een paar spelconcepten uit. Jij kiest de richting.</p></li>
+        <li><span class="fiche snipper" aria-hidden="true">2</span><h3>Snel prototype</h3><p>Binnen twee maanden spelen we een papieren versie met echte spelers.</p></li>
+        <li><span class="fiche snipper" aria-hidden="true">3</span><h3>Gevalideerd prototype</h3><p>We weten dat het werkt. Je zou hier kunnen stoppen, want het effect is er al.</p></li>
+        <li><span class="fiche snipper" aria-hidden="true">4</span><h3>Klaar voor productie</h3><p>Het spel wordt professioneel en soepel speelbaar, met handleiding en train-de-trainer.</p></li>
+        <li><span class="fiche snipper" aria-hidden="true">5</span><h3>Het spel op tafel</h3><p>Eén of meer exemplaren, klaar voor gebruik. Jullie begeleiden het zelf.</p></li>
+      </ol>
+    </div>
+    <p class="zoz pen" aria-hidden="true"><span data-wiebel>prijzen? z.o.z.</span></p>
+    <div class="geel"><p>Je bent nodig bij de start, de conceptkeuze, de testrondes en de oplevering. Daartussen trek ik de kar. Elke twee weken hoor je waar we staan.</p></div>
+  </div>
+</section>
+
+<!-- de achterkant van pagina 41: prijzen -->
+<section class="vel achter k2" aria-labelledby="h-prijs">
+  <div class="doorschijn" aria-hidden="true"></div>
+  <h2 id="h-prijs">Drie manieren om te beginnen</h2>
+  <div class="prijs pr1">
+    <p class="bedrag"><small>vanaf</small> €1.000</p>
+    <div><h3>Een sessie of training met een bestaand spel</h3>
+    <p>Ik speel bijvoorbeeld Een Eigen Thuis met jouw groep, of ik train jouw begeleiders.</p></div>
+  </div>
+  <div class="prijs pr2">
+    <p class="bedrag"><small>vanaf</small> €5.000</p>
+    <div><h3>Een prototype</h3>
+    <p>Een eerste speelbare versie van jouw spel. Daarna weet je of het werkt.</p></div>
+  </div>
+  <div class="prijs pr3">
+    <p class="bedrag"><small>vanaf</small> €10.000</p>
+    <div><h3>Een spel op maat</h3>
+    <p>Van vraagstuk tot geproduceerd spel. Ik regel alles. De prijs hangt af van vorm en afwerking: een kaartspel kost minder dan een escape room.</p></div>
+  </div>
+  <p class="vormen">Het kan een bordspel worden, een kaartspel, een rollenspel of een evenementspel. Of een escape room in een koffer, kist of caravan.</p>
+</section>
+
+<!-- pagina 63 van 84: formulier 12-C, voor wie -->
+<section class="vel p63 tl" aria-labelledby="h-wie">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>Formulier 12-C. Aankruisen wat van toepassing is.</div><div>pagina 63 van 84</div></div>
+  <h2 id="h-wie">Past dit bij jou?</h2>
+  <h3>Ja, als</h3>
+  <ul class="vink">
+    <li><svg class="s draw" viewBox="0 0 38 38" aria-hidden="true"><path d="M5 20L14 31L35 4"/></svg>je een maatschappelijk vraagstuk hebt dat moet landen bij een groep mensen</li>
+    <li><svg class="s draw" viewBox="0 0 38 38" aria-hidden="true"><path d="M6 18L15 30L34 6"/></svg>je er zelf mee aan de slag wilt</li>
+    <li><svg class="s draw" viewBox="0 0 38 38" aria-hidden="true"><path d="M4 21L13 32L36 3"/></svg>je openstaat voor een andere vorm dan een presentatie</li>
+  </ul>
+  <h3>Nee, als</h3>
+  <ul class="vink nee">
+    <li>je alleen een leuk uitje zoekt</li>
+    <li>je midden in een crisis zit</li>
+    <li>je het spel niet zelf wilt gaan gebruiken</li>
+  </ul>
+</section>
+
+<!-- pagina 79 van 84: de opsteller -->
+<section class="vel pagina p79 so tl" aria-labelledby="h-over">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>Bijlage 9: Gegevens opsteller</div><div>pagina 79 van 84</div></div>
+  <figure class="portret">
+    <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 20V50A6 6 0 0 0 20 50V12A9 9 0 0 0 2 12V54"/></svg>
+    <img src="huisstijl/v1-portret.jpg" alt="Jan-Willem Manenschijn wijst lachend naar je" width="480" height="480" loading="lazy">
+  </figure>
+  <h2 id="h-over">Informaticus én improvisator</h2>
+  <p>Ik ben Jan-Willem Manenschijn, De Creatieve M(a)an. Ik studeerde informatica in Delft en leerde daar complexe systemen uitpluizen en versimpelen. Van improvisatietheater leerde ik reageren op wat er gebeurt, vertragen en een verhaal neerzetten.</p>
+  <p>In 2016 begon ik met escape rooms op maat, als een van de eersten in Nederland. Alleen fun vond ik te weinig, ik wilde iets achterlaten. Sindsdien maakte ik ruim 100 spellen, de meeste als creatief directeur van Raccoon Serious Games.</p>
+  <p>Ik ben een eenmansbedrijf met een netwerk. Voor vormgeving, productie of inhoud haal ik de juiste mensen erbij. Jij hebt één aanspreekpunt.</p>
+  <dl class="feiten">
+    <div><dt>Opleiding</dt><dd>Technische Informatica in Delft</dd></div>
+    <div><dt>Escape rooms op maat sinds</dt><dd>2016</dd></div>
+    <div><dt>Aantal spellen</dt><dd>ruim 100</dd></div>
+    <div><dt>Standplaats</dt><dd>Houten</dd></div>
+  </dl>
+  <blockquote class="quote">
+    <p>“Werken met Jan-Willem betekent werken met een glimlach op je gezicht. Hij ziet overal kansen in en weet van aanpakken.”</p>
+    <footer>Esther Kuiper, over de samenwerking bij Raccoon Serious Games</footer>
+  </blockquote>
+</section>
+
+<!-- pagina 84 van 84: het lege vel -->
+<section class="vel p84 tl" id="contact" aria-labelledby="h-contact">
+  <div class="droogkop" aria-hidden="true"><div class="wapen"></div><div>Notities</div><div>pagina 84 van 84</div></div>
+  <p class="eindelijk pen" aria-hidden="true"><span data-wiebel>eindelijk een lege pagina</span></p>
+  <div>
+    <h2 id="h-contact">Plan een kennismaking</h2>
+    <p>Mail me je vraagstuk in een paar zinnen. Dan stuur ik je een uitnodiging voor een kennismaking.</p>
+    <form id="bericht" action="mailto:jan-willem@creatievemaan.nl" method="post" enctype="text/plain">
+      <label for="f-naam">Naam</label>
+      <input id="f-naam" name="naam" autocomplete="name" required>
+      <label for="f-mail">E-mail</label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      <label for="f-vraag">Je vraagstuk in een paar zinnen</label>
+      <textarea id="f-vraag" name="vraagstuk" rows="4" required></textarea>
+      <button class="label" type="submit">Zet dit in een e-mail</button>
+      <p class="uitleg">Je mailprogramma opent met je bericht erin. Jij drukt daar op verzenden.</p>
+    </form>
+  </div>
+  <div>
+    <ul class="direct">
+      <li><a href="mailto:jan-willem@creatievemaan.nl">jan-willem@creatievemaan.nl</a></li>
+      <li><a href="tel:+31628087758">06 28 08 77 58</a></li>
+    </ul>
+    <p class="daarna-kop pen"><span>en daarna?</span></p>
+    <ol class="daarna">
+      <li>Je krijgt een uitnodiging in je agenda.</li>
+      <li>Ik verdiep me vooraf in je vraag en je organisatie.</li>
+      <li>We bespreken je doel, budget en planning, en spreken de volgende stap af.</li>
+    </ol>
+  </div>
+  <div class="afknip" aria-hidden="true"><div class="knip"><svg class="schaar" viewBox="0 0 26 24"><circle cx="5" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><path d="M8 7L25 18M8 17L25 6"/></svg></div></div>
+</section>
+
+<!-- de laatste strook, losgeknipt: het kaartje dat je meeneemt -->
+<footer class="tl">
+  <div class="kaartje los">
+    <h3>Jan-Willem Manenschijn</h3>
+    <p>De Creatieve M(a)an. Spellen die het gesprek openen.</p>
+    <p class="gegevens"><a href="tel:+31628087758">06 28 08 77 58</a><br><a href="mailto:jan-willem@creatievemaan.nl">jan-willem@creatievemaan.nl</a><br><a href="https://www.linkedin.com/in/creatievemaan" rel="noopener">LinkedIn</a></p>
+    <a class="bewaar" download="jan-willem-manenschijn.vcf" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AManenschijn%3BJan-Willem%0AFN%3AJan-Willem%20Manenschijn%0AORG%3ADe%20Creatieve%20M(a)an%0ATEL%3BTYPE%3DCELL%3A%2B31628087758%0AEMAIL%3Ajan-willem%40creatievemaan.nl%0AURL%3Ahttps%3A%2F%2Fcreatievemaan.nl%0AEND%3AVCARD">Neem dit kaartje mee: zet me in je contacten</a>
+    <p class="klein">Houten. KVK 73566888, btw NL859581160B01</p>
+  </div>
+  <div class="einde"></div>
+</footer>
+</main>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  // 1. doorstrepen: één handgetrokken lijn per tekstregel, over de volle regelbreedte, in schrijfvolgorde
+  function strepen(scope, direct){
+    var n = 0;
+    scope.querySelectorAll('.dood').forEach(function(p){
+      p.querySelectorAll('.streep').forEach(function(s){ s.remove(); });
+      if(!p.offsetParent) return;
+      var vel = p.closest('.vel'), oud = vel ? vel.style.transform : '';
+      if(vel) vel.style.transform = 'none';
+      var r = document.createRange(); r.selectNodeContents(p);
+      var pr = p.getBoundingClientRect(), regels = [];
+      [].forEach.call(r.getClientRects(), function(q){
+        if(q.width < 4) return;
+        var l = regels[regels.length - 1];
+        if(l && Math.abs(l.top - q.top) < 4){ l.left = Math.min(l.left, q.left); l.right = Math.max(l.right, q.right); }
+        else regels.push({top:q.top, left:q.left, right:q.right, h:q.height});
+      });
+      if(vel) vel.style.transform = oud;
+      regels.forEach(function(l){
+        var w = Math.round(l.right - l.left), y = function(){ return (2 + rnd() * 6).toFixed(1); };
+        var s = document.createElementNS(NS, 'svg'), pad = document.createElementNS(NS, 'path');
+        s.setAttribute('class', 'streep' + (direct ? ' klaar' : '')); s.setAttribute('width', w); s.setAttribute('viewBox', '0 0 ' + w + ' 10');
+        s.style.left = (l.left - pr.left) + 'px'; s.style.top = (l.top - pr.top + l.h / 2 - 5) + 'px'; s.style.width = w + 'px';
+        s.style.transitionDelay = (0.3 + n * 0.045).toFixed(3) + 's'; n++;
+        pad.setAttribute('d', 'M1 ' + y() + 'C' + (w * .25) + ' ' + y() + ' ' + (w * .5) + ' ' + y() + ' ' + (w * .72) + ' ' + y() + 'S' + (w - 1) + ' ' + y() + ' ' + (w - 1) + ' ' + y());
+        s.appendChild(pad); p.appendChild(s);
+      });
+    });
+  }
+  var blokken = [].slice.call(document.querySelectorAll('.tl'));
+  function alleStrepen(direct){ blokken.forEach(function(b, i){ if(b.querySelector('.dood')){ seed = 7 + i; strepen(b, direct || b.classList.contains('in')); } }); }
+  function start(){
+    alleStrepen(rm);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.getElementById('nota').classList.add('in'); }); });
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  var breedte = innerWidth, wacht;
+  addEventListener('resize', function(){ if(innerWidth === breedte) return; breedte = innerWidth; clearTimeout(wacht); wacht = setTimeout(function(){ alleStrepen(true); }, 200); });
+
+  // 2. binnenkomst: strepen (altijd) en lijnen (alleen waar scroll-gestuurde animatie ontbreekt)
+  if(!rm && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) doc.classList.add('io');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -18% 0px'});
+    blokken.forEach(function(el){ if(el.id !== 'nota') io.observe(el); });
+  } else blokken.forEach(function(el){ el.classList.add('in'); });
+
+  // 3. handschrift: geen twee letters precies gelijk
+  document.querySelectorAll('[data-wiebel]').forEach(function(el, k){
+    seed = 101 + k * 37;
+    var tekst = el.textContent;
+    [].slice.call(el.childNodes).forEach(function(node){
+      if(node.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function(woord){
+        if(!woord) return;
+        if(/^\s+$/.test(woord)){ frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span'); w.className = 'w';
+        woord.split('').forEach(function(c){
+          var i = document.createElement('i'); i.textContent = c;
+          i.style.transform = 'translateY(' + ((rnd() - .5) * 3.4).toFixed(1) + 'px) rotate(' + ((rnd() - .5) * 9).toFixed(1) + 'deg) scale(' + (0.93 + rnd() * .16).toFixed(2) + ')';
+          w.appendChild(i);
+        });
+        frag.appendChild(w);
+      });
+      el.replaceChild(frag, node);
+    });
+  });
+
+  // 4. meestrepen: sleep over de nota en je zet zelf een streep
+  var cv = document.querySelector('.kras'), nota = document.getElementById('nota');
+  if(cv && cv.getContext){
+    var cx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), last = null, weg = 0;
+    var maat = function(){
+      cv.width = cv.offsetWidth * dpr; cv.height = cv.offsetHeight * dpr;
+      cx.setTransform(dpr,0,0,dpr,0,0); cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#FF6F61'; cx.lineWidth = 5;
+    };
+    maat(); var w0 = cv.offsetWidth;
+    addEventListener('resize', function(){ if(cv.offsetWidth !== w0){ w0 = cv.offsetWidth; maat(); } });
+    cv.addEventListener('pointerdown', function(e){ last = [e.offsetX, e.offsetY]; try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+    cv.addEventListener('pointermove', function(e){
+      if(!last) return;
+      cx.beginPath(); cx.moveTo(last[0], last[1]); cx.lineTo(e.offsetX, e.offsetY); cx.stroke();
+      weg += Math.abs(e.offsetX - last[0]) + Math.abs(e.offsetY - last[1]);
+      last = [e.offsetX, e.offsetY];
+      if(weg > 60) nota.classList.add('gekrast');
+    });
+    ['pointerup','pointercancel'].forEach(function(t){ cv.addEventListener(t, function(){ last = null; }); });
+  }
+
+  // 5. formulier: het tekstvak groeit mee, en verzenden bouwt een nette e-mail op
+  var f = document.getElementById('bericht'), ta = document.getElementById('f-vraag');
+  ta.addEventListener('input', function(){ ta.style.height = 'auto'; ta.style.height = Math.max(184, Math.ceil(ta.scrollHeight / 46) * 46) + 'px'; });
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var n = f.naam.value.trim(), m = f.email.value.trim(), v = f.vraagstuk.value.trim();
+    location.href = 'mailto:jan-willem@creatievemaan.nl?subject=' + encodeURIComponent('Kennismaking: vraagstuk van ' + n) + '&body=' + encodeURIComponent(v + '\n\n' + n + '\n' + m);
+  });
+})();
+</script>
+</body>
+</html>
