@@ -2,7 +2,7 @@
 
 > Jan-Willem Manenschijn maakt van een complex maatschappelijk vraagstuk een spel dat mensen samen aan tafel spelen. Ze voelen in korte tijd waar het om gaat. Daarna staan ze open voor het gesprek over oplossingen en zijn ze gemotiveerd om ermee aan de slag te gaan.
 
-De site is één pagina: https://creatievemaan.nl/
+Home: https://creatievemaan.nl/ (met een eigen pagina per spel, zie Cases)
 
 ## Kernfeiten
 
@@ -29,7 +29,7 @@ Kennismaking, daarna vijf mijlpalen: conceptkeuze, snel prototype (binnen twee m
 
 ## Cases
 
-- [Een Eigen Thuis](https://creatievemaan.nl/#case-thuis): spel over dakloosheid voor wethouders en bestuurders; meer dan 90 exemplaren in gebruik
-- [De escape-koffer](https://creatievemaan.nl/#case-koffer): escape room in een koffer over laaggeletterdheid; in gebruik bij meer dan 300 organisaties; NRC noemde de voorloper "een parel van bewustmaking"
-- [Bèta&Tech Experience](https://creatievemaan.nl/#case-beta): techniek-escape room voor vmbo-klassen; 5.275 leerlingen van 30 scholen, docenten geven een 8,8
-- [Drinkwater onder Druk](https://creatievemaan.nl/#case-water): dilemma-praatspel voor PWN; tot 150 spelers tegelijk
+- [Een Eigen Thuis](https://creatievemaan.nl/spellen/een-eigen-thuis/): spel over dakloosheid voor wethouders en bestuurders; meer dan 90 exemplaren in gebruik
+- [De escape-koffer](https://creatievemaan.nl/spellen/escape-koffer-laaggeletterdheid/): escape room in een koffer over laaggeletterdheid; in gebruik bij meer dan 300 organisaties; NRC noemde de voorloper "een parel van bewustmaking"
+- [Bèta&Tech Experience](https://creatievemaan.nl/spellen/beta-tech-experience/): techniek-escape room voor vmbo-klassen; 5.275 leerlingen van 30 scholen, docenten geven een 8,8
+- [Drinkwater onder Druk](https://creatievemaan.nl/spellen/drinkwater-onder-druk/): dilemma-praatspel voor PWN; tot 150 spelers tegelijk
