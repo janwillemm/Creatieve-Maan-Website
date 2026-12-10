@@ -1,0 +1,5 @@
+# Zoekmachines en AI-zoekdiensten zijn welkom.
+User-agent: *
+Allow: /
+
+Sitemap: https://creatievemaan.nl/sitemap.xml
