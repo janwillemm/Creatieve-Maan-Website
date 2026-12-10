@@ -1,0 +1,41 @@
+# Notities uit de broncode van site/index.html
+
+Deze opmerkingen stonden als HTML-commentaar in de live pagina (zichtbaar via "bron bekijken"). Ze zijn hierheen verplaatst op 10 december 2026.
+
+- (regel 895) pagina 1 van 84: de nota waarmee het gesprek niet lukt. Dan komt de stift.
+- (regel 912) "rest": deze alinea's streept de stift niet zelf door; die blijven over voor de bezoeker
+- (regel 937) pagina 2 van 84: het probleem
+- (regel 960) pagina 7 van 84: wat je krijgt
+- (regel 968) "Binnen twee maanden" staat letterlijk bij de werkwijze; hier dezelfde belofte in andere woorden
+- (regel 973) pagina 23 van 84: de referenties. Deze pagina wordt in vier kaarten geknipt.
+- (regel 984) Een Eigen Thuis
+- (regel 1005) TODO: klant noemde 'meer dan 90 gemeenten, of zoiets'; doc zegt 90+ exemplaren verkocht. Bevestigen.
+- (regel 1013) TODO quote/referentie Een Eigen Thuis: er is nog geen echte quote. Zodra die er is, hier een knipsel plaatsen, zelfde opbouw als bij de escape-koffer: <figure class="knipsel"><blockquote><p>“…”</p></blockquote><figcaption>Naam, functie, organisatie</figcaption></figure> Tot die tijd geen blok tonen (geen nep-quote, geen lege doos).
+- (regel 1028) De escape-koffer
+- (regel 1042) Bron: NRC, Arjen Fortuin, rubriek Zap, 17 september 2020, over Make Holland Great Again (BNNVARA). Alleen letterlijke woorden citeren: "bewustmaking", niet "bewustwording".
+- (regel 1060) Bèta&Tech Experience
+- (regel 1067) TODO concepttekst (inhoudszin voorkant): laten nalezen
+- (regel 1091) Drinkwater onder Druk
+- (regel 1113) TODO concepttekst (inhoudszin voorkant): laten nalezen
+- (regel 1121) TODO quote/referentie PWN (aangevraagd). Zodra die er is, hier een knipsel plaatsen, zelfde opbouw als bij de escape-koffer: <figure class="knipsel"><blockquote><p>“…”</p></blockquote><figcaption>Naam, functie, PWN</figcaption></figure> Tot die tijd geen blok tonen (geen nep-quote, geen lege doos).
+- (regel 1137) pagina 41 van 84: werkwijze
+- (regel 1156) de achterkant van pagina 41: prijzen
+- (regel 1176) Verdieping bij "spel op maat". Met JavaScript: een kaart die over de gedimde pagina draait (zelfde gedrag als de casekaarten). Zonder JavaScript: staat hij hier gewoon in de tekst.
+- (regel 1178) TODO: de bedragen hieronder zijn nog een voorstel; laten bevestigen door Jan-Willem.
+- (regel 1223) pagina 63 van 84: formulier 12-C, voor wie
+- (regel 1241) pagina 79 van 84: de opsteller
+- (regel 1252) TODO concepttekst (persoonlijke alinea, ik-vorm): laten nalezen door Jan-Willem. Alleen bekende feiten gebruikt.
+- (regel 1263) TODO: foto van Esther Kuiper opslaan als huisstijl/esther-kuiper.jpg (vierkant, minstens 200 px). Staat het bestand er, dan verschijnt de foto vanzelf; anders blijven de initialen EK staan.
+- (regel 1271) pagina 84 van 84: het lege vel
+- (regel 1278) CONFIGURATIE FORMULIER: de regel <form ...> hieronder is de enige plek die je aanpast (zie server/README.md). Zonder server (nu): <form id="bericht" action="mailto:jan-willem@creatievemaan.nl" method="post" enctype="text/plain"> Met server: <form id="bericht" action="https://JOUW-ENDPOINT-URL" method="post"> Begint action met http(s), dan verstuurt de pagina het bericht via die server; bij een mailto-adres opent het mailprogramma.
+- (regel 1291) honeypot tegen spam: mensen zien dit veld niet, robots vullen het in
+- (regel 1317) de laatste strook, losgeknipt: het kaartje dat je meeneemt
+- (regel 1330) De antwoorden in het spel (spel/spel.js leest ze hier). Eén div per persoon aan tafel, in de volgorde van links naar rechts. data-zegt = de opmerking aan tafel, data-link = de plek op deze pagina, data-foto = toon een groot portret.
+- (regel 1335) TODO conceptteksten (antwoorden van Jan-Willem in het spel): laten nalezen door Jan-Willem
+- (regel 1336) TODO later: link "Zo werk ik" (data-link="#werkwijze") weer aanzetten als de inhoud daarachter verder is uitgewerkt
+- (regel 1338) TODO concepttekst
+- (regel 1344) TODO concepttekst
+- (regel 1355) TODO later: link "Wat een spel je oplevert" (data-link="#krijgt") weer aanzetten als de inhoud daarachter verder is uitgewerkt
+- (regel 1357) TODO concepttekst
+- (regel 1363) TODO concepttekst
+- (regel 1369) TODO concepttekst: deze tekst moet nog verbeterd worden (wens van Jan-Willem, 3 december)
